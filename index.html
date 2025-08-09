@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة سرد التراث</title>
+  <style>
+    /* --- Reset بسيط --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f9f8f3, #e4dfd0);
+      color: #3e2f1c;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    /* --- تسجيل الدخول المحسن --- */
+    #login-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f3efe3;
+    }
+
+    .login-container {
+      max-width: 420px;
+      width: 90%;
+      padding: 25px 30px;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-container h1 {
+      font-family: 'Amiri', serif;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #5a4d23;
+    }
+
+    .login-container p.description {
+      font-size: 14px;
+      color: #6b5e3b;
+      margin-bottom: 20px;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"],
+    .login-container input[type="email"] {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1.8px solid #d6c7a9;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .login-container input:focus {
+      border-color: #b9985a;
+      outline: none;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 14px;
+      background-color: #b9985a;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-container button:hover {
+      background-color: #8f7a3c;
+    }
+
+    .login-container .link-btn {
+      background-color: transparent;
+      color: #b9985a;
+      border: none;
+      margin-top: 15px;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 8px;
+    }
+
+    .login-container .link-btn:hover {
+      color: #8f7a3c;
+    }
+
+    .login-container .logout-btn {
+      background-color: #dc3545;
+      margin-top: 20px;
+    }
+
+    .login-container .logout-btn:hover {
+      background-color: #b02a37;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* --- الصفحة الرئيسية --- */
+    #main-page {
+      display: none;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 70px;
+      padding-bottom: 60px;
+    }
+
+    /* --- الهيدر --- */
+    header {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      height: 60px;
+      background-color: #b9985a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+      font-family: 'Amiri', serif;
+      color: #3e2f1c;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    #logout-btn {
+      background: none;
+      border: 1.5px solid #3e2f1c;
+      color: #3e2f1c;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #logout-btn:hover {
+      background-color: #3e2f1c;
+      color: #fff8e6;
+    }
+
+    /* --- تبويبات الهيدر --- */
+    #top-tabs {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #top-tabs button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      color: #3e2f1c;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #top-tabs button.active,
+    #top-tabs button:hover {
+      background-color: #8f7a3c;
+      color: #fff;
+    }
+
+    /* --- التراث الطبيعي والثقافي --- */
+    #heritage-types {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 50px auto 30px;
+      max-width: 650px;
+      transition: opacity 0.3s ease;
+    }
+
+    #heritage-types.hidden {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    #heritage-types .icon-box {
+      background-color: #fff8e6;
+      border: 2px solid #d6c7a9;
+      border-radius: 14px;
+      width: 170px;
+      padding: 25px 15px;
+      font-size: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    #heritage-types .icon-box:hover {
+      box-shadow: 0 8px 16px rgba(185, 157, 66, 0.5);
+    }
+
+    /* --- الشريط الجانبي --- */
+    #sidebar {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      width: 240px;
+      height: calc(100vh - 60px);
+      background-color: rgba(62, 47, 28, 0.85);
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      z-index: 900;
+    }
+
+    #sidebar .icon-box {
+      color: #f0e9d2;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 20px;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+      user-select: none;
+      background-color: transparent;
+      transition: background-color 0.3s, transform 0.2s;
+      text-align: right;
+    }
+
+    #sidebar .icon-box:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      transform: scale(1.07);
+    }
+
+    /* --- المحتوى الداخلي --- */
+    .details {
+      max-width: 700px;
+      margin: 30px auto;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      padding: 25px 20px;
+      border: 2px solid #d6c7a9;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .details h3 {
+      font-family: 'Amiri', serif;
+      margin-bottom: 18px;
+      font-size: 24px;
+      color: #5a4d23;
+    }
+
+    .details p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4b4331;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 15px;
+      color: #6b5e3b;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    textarea,
+    select {
+      padding: 12px;
+      font-size: 16px;
+      border: 1.8px solid #d6c7a9;
+      border-radius: 10px;
+      resize: vertical;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #b9985a;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    button[type="submit"],
+    .details button {
+      background-color: #b9985a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      width: fit-content;
+      align-self: flex-start;
+    }
+
+    button[type="submit"]:hover,
+    .details button:hover {
+      background-color: #8f7a3c;
+    }
+
+    /* زر العودة */
+  
+.back-btn {
+  background-color: #b9985a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin: 0 auto 25px;
+  display: block;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.back-btn:hover {
+  background-color: #8f7a3c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+  
+
+    /* --- منشورات --- */
+    .post-feed {
+      margin-top: 25px;
+      max-width: 700px;
+      padding: 15px;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .post {
+      background: white;
+      border-radius: 10px;
+      border: 1.5px solid #d6c7a9;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .post .meta {
+      font-size: 0.85rem;
+      color: #817a66;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .post .content {
+      font-size: 1rem;
+      color: #4b4331;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* --- قسم التراث --- */
+    #heritageSection {
+      display: none;
+      max-width: 700px;
+      margin: 30px auto;
+    }
+
+    #heritageSectionTitle {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: #5a4d23;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #heritagePosts {
+      margin-top: 20px;
+    }
+
+    /* --- فوتر --- */
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #b9985a;
+      color: #3e2f1c;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 900;
+    }
+
+    /* --- استجابة الشاشة --- */
+    @media (max-width: 900px) {
+      #sidebar {
+        display: none;
+      }
+
+      #heritage-types {
+        flex-direction: column;
+        gap: 25px;
+        max-width: 90vw;
+      }
+
+      #heritage-types .icon-box {
+        width: 90vw;
+        font-size: 1.2rem;
+      }
+
+      .details {
+        max-width: 90vw;
+        margin: 25px auto;
+      }
+
+      .post-feed {
+        max-width: 90vw;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- صفحة تسجيل الدخول المحسنة -->
+  <div id="login-page">
+    <!-- تسجيل الدخول -->
+    <div class="login-container" id="loginForm">
+      <h1>تسجيل الدخول</h1>
+      <input type="text" id="loginUsername" placeholder="اسم المستخدم" />
+      <input type="password" id="loginPassword" placeholder="كلمة المرور" />
+      <button onclick="handleLogin()">دخول</button>
+      <button class="link-btn" onclick="showRegister()">إنشاء حساب جديد</button>
+      <button class="link-btn" onclick="skipLogin()">تخطي تسجيل الدخول</button>
+    </div>
+
+    <!-- إنشاء حساب -->
+    <div class="login-container hidden" id="registerForm">
+      <h1>إنشاء حساب</h1>
+      <p class="description">املأ البيانات التالية لإنشاء حسابك في منصة سرد التراث</p>
+      <input type="text" id="regUsername" placeholder="اسم المستخدم" />
+      <input type="email" id="regEmail" placeholder="البريد الإلكتروني" />
+      <input type="password" id="regPassword" placeholder="كلمة المرور" />
+      <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" />
+      <button onclick="handleRegister()">إنشاء الحساب</button>
+      <button class="link-btn" onclick="showLogin()">عودة لتسجيل الدخول</button>
+    </div>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <div id="main-page">
+    <header>
+      <h1>منصة سرد التراث</h1>
+      <nav id="top-tabs">
+        <button id="tab-home" class="active" onclick="showTab('home')">الصفحة الرئيسية</button>
+        <button id="tab-about" onclick="showTab('about')">من نحن</button>
+        <button id="tab-contact" onclick="showTab('contact')">التواصل الاجتماعي</button>
+      </nav>
+      <button id="logout-btn" onclick="handleLogout()" title="تسجيل خروج">خروج</button>
+    </header>
+
+    <!-- التراث الطبيعي والثقافي -->
+    <div id="heritage-types">
+      <div class="icon-box" data-type="طبيعي">🌿 تراث طبيعي</div>
+      <div class="icon-box" data-type="ثقافي">🏺 تراث ثقافي</div>
+    </div>
+
+    <!-- قسم إضافة التراث -->
+    <div id="heritageSection">
+      <button class="back-btn" onclick="backToHome()">← العودة للصفحة الرئيسية</button>
+      <h3 id="heritageSectionTitle">إضافة تراث</h3>
+      <form id="heritageForm" onsubmit="submitHeritage(event)" class="details">
+        <label for="heritage-content">وصف التراث</label>
+        <textarea id="heritage-content" required></textarea>
+        
+        <label for="heritage-media">صورة أو فيديو (اختياري)</label>
+        <input type="file" id="heritage-media" accept="image/*,video/*" />
+        
+        <button type="submit">حفظ</button>
+      </form>
+      <div id="heritagePosts" class="post-feed"></div>
+    </div>
+
+    <!-- المحتويات المختلفة -->
+    <div id="about" class="details" style="display:none;">
+      <h3>من نحن</h3>
+      <p>
+        فريق <strong>سرد التراث</strong> هو مجموعة من طلاب جامعة البلقاء التطبيقية، يسعون بجد لتوثيق تراثنا العريق والحفاظ على موروثنا الثقافي والطبيعي بكل فخر واعتزاز.<br><br>
+        أعضاء الفريق:<br>
+        - لجين الحوارات<br>
+        - نور نهنوش<br>
+        - بيان سلهب<br><br>
+        نؤمن بأن التراث هو الجسر الذي يربط الماضي بالحاضر، ونعمل بشغف لتوثيقه بأساليب حديثة تلهم الأجيال القادمة.
+      </p>
+    </div>
+
+    <div id="contact" class="details" style="display:none;">
+      <h3>التواصل الاجتماعي</h3>
+      <p>
+        تابعونا على وسائل التواصل الاجتماعي للحفاظ على التراث والتواصل معنا:<br>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" style="color:#b9985a; text-decoration:underline;">إنستغرام</a><br>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" style="color:#b9985a; text-decoration:underline;">فيسبوك</a>
+      </p>
+    </div>
+
+    <!-- الشريط الجانبي -->
+    <div id="sidebar">
+      <div class="icon-box" onclick="showDetail('audioVideo')">🎤 نشر صوتي ومرئي</div>
+      <div class="icon-box" onclick="showDetail('write')">📝 كتابة تراثية</div>
+      <div class="icon-box" onclick="showDetail('groupPost')">💬 نشر جماعي</div>
+      <div class="icon-box" onclick="showDetail('volunteering')">🤝 أعمال تطوعية</div>
+      <div class="icon-box" onclick="showDetail('map')">🗺 وثق مكان</div>
+      <div class="icon-box" onclick="showDetail('heritageSite')">🏛 موقع تراثي</div>
+    </div>
+
+    <!-- تفاصيل الأقسام -->
+    <div id="audioVideo" class="details" style="display:none;">
+      <h3>نشر صوتي ومرئي</h3>
+      <p>هنا يمكنك رفع أو تسجيل قصة صوتية أو فيديو تراثي.</p>
+      <form onsubmit="return false;">
+        <label for="media-type">اختر النوع</label>
+        <select id="media-type" required>
+          <option value="">اختر</option>
+          <option value="audio">تسجيل صوتي</option>
+          <option value="video">رفع فيديو</option>
+        </select>
+        <label for="media-file">رفع الملف</label>
+        <input type="file" id="media-file" accept="audio/*,video/*" required />
+        <button onclick="alert('سيتم تطوير رفع الملفات لاحقاً'); return false;">رفع</button>
+      </form>
+    </div>
+
+    <div id="write" class="details" style="display:none;">
+      <h3>كتابة تراثية</h3>
+      <p>سيتم تطوير هذا القسم لاحقاً.</p>
+    </div>
+
+    <div id="groupPost" class="details" style="display:none;">
+      <h3>نشر جماعي (بوستات)</h3>
+      <form onsubmit="submitPost(event)">
+        <label for="group-post-content">اكتب منشورك</label>
+        <textarea id="group-post-content" required></textarea>
+        <button type="submit">نشر</button>
+      </form>
+      <div id="post-feed" class="post-feed"></div>
+    </div>
+
+    <div id="volunteering" class="details" style="display:none;">
+      <h3>أعمال تطوعية</h3>
+      <p>شارك بأعمال تطوعية تدعم المجتمع والتراث.</p>
+      <form onsubmit="return false;">
+        <label for="volunteer-name">الاسم</label>
+        <input type="text" id="volunteer-name" required />
+        <label for="volunteer-phone">رقم الهاتف</label>
+        <input type="text" id="volunteer-phone" required />
+        <button onclick="alert('تم تسجيل رغبتك في التطوع، شكراً!');">إرسال</button>
+      </form>
+    </div>
+
+    <div id="map" class="details" style="display:none;">
+      <h3>وثق مكان</h3>
+      <p>يمكنك إرسال إحداثيات المكان لتراثك هنا.</p>
+      <form onsubmit="return false;">
+        <label for="latitude">خط العرض (Latitude)</label>
+        <input type="text" id="latitude" placeholder="مثال: 31.9454" required />
+        <label for="longitude">خط الطول (Longitude)</label>
+        <input type="text" id="longitude" placeholder="مثال: 35.9284" required />
+        <button onclick="alert('تم استلام موقعك');">إرسال</button>
+      </form>
+    </div>
+
+    <div id="heritageSite" class="details" style="display:none;">
+      <h3>موقع تراثي</h3>
+      <p>وصف وأخبار عن موقع تراثي معين.</p>
+      <form onsubmit="return false;">
+        <label for="site-name">اسم الموقع</label>
+        <input type="text" id="site-name" required />
+        <label for="site-description">الوصف</label>
+        <textarea id="site-description" required></textarea>
+        <button onclick="alert('تم إرسال بيانات الموقع التراثي');">إرسال</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    منصة سرد التراث © 2025 | فريق جامعة البلقاء التطبيقية
+  </footer>
+
+  <script>
+    // عناصر DOM
+    const loginPage = document.getElementById('login-page');
+    const mainPage = document.getElementById('main-page');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const regUsername = document.getElementById('regUsername');
+    const regEmail = document.getElementById('regEmail');
+    const regPassword = document.getElementById('regPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+
+    // عناصر نظام التراث
+    const heritageTypes = document.querySelectorAll('#heritage-types .icon-box');
+    const heritageSection = document.getElementById('heritageSection');
+    const heritageSectionTitle = document.getElementById('heritageSectionTitle');
+    const heritageForm = document.getElementById('heritageForm');
+    const heritageContent = document.getElementById('heritage-content');
+    const heritagePostsContainer = document.getElementById('heritagePosts');
+
+    // حالة النموذج: true = تسجيل دخول، false = إنشاء حساب
+    let currentHeritageType = null; // إما "طبيعي" أو "ثقافي"
+
+    // التبويبات في الهيدر
+    const tabs = {
+      home: document.getElementById('tab-home'),
+      about: document.getElementById('tab-about'),
+      contact: document.getElementById('tab-contact')
+    };
+
+    // محتويات التبويبات
+    const aboutSection = document.getElementById('about');
+    const contactSection = document.getElementById('contact');
+
+    // أقسام التفاصيل في الشريط الجانبي
+    const detailsSections = {
+      audioVideo: document.getElementById('audioVideo'),
+      write: document.getElementById('write'),
+      groupPost: document.getElementById('groupPost'),
+      volunteering: document.getElementById('volunteering'),
+      map: document.getElementById('map'),
+      heritageSite: document.getElementById('heritageSite')
+    };
+
+    // عرض نموذج التسجيل
+    function showRegister() {
+      loginForm.classList.add('hidden');
+      registerForm.classList.remove('hidden');
+    }
+
+    // عرض نموذج تسجيل الدخول
+    function showLogin() {
+      registerForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    }
+
+    // إنشاء حساب جديد
+    function handleRegister() {
+      const username = regUsername.value.trim();
+      const email = regEmail.value.trim();
+      const password = regPassword.value.trim();
+      const confirmPass = confirmPassword.value.trim();
+
+      if (!username || !email || !password || !confirmPass) {
+        alert('يرجى ملء جميع الحقول');
+        return;
+      }
+
+      if (password !== confirmPass) {
+        alert('كلمة المرور وتأكيدها غير متطابقين');
+        return;
+      }
+
+      // حفظ المستخدم الجديد
+      let users = JSON.parse(localStorage.getItem('heritageUsers')) || {};
+      if (users[username]) {
+        alert('اسم المستخدم موجود مسبقاً، يرجى اختيار اسم آخر.');
+        return;
+      }
+      
+      users[username] = { password, email };
+      localStorage.setItem('heritageUsers', JSON.stringify(users));
+      alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+      showLogin();
+      regUsername.value = '';
+      regEmail.value = '';
+      regPassword.value = '';
+      confirmPassword.value = '';
+    }
+
+    // تسجيل الدخول
+    function handleLogin() {
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value.trim();
+
+      if (!username || !password) {
+        alert('يرجى إدخال اسم المستخدم وكلمة المرور');
+        return;
+      }
+
+      // التحقق من المستخدمين
+      const users = JSON.parse(localStorage.getItem('heritageUsers')) || {};
+      if (users[username] && users[username].password === password) {
+        alert(`مرحباً، ${username}! تم تسجيل الدخول.`);
+        showMainPage();
+      } else {
+        alert('اسم المستخدم أو كلمة المرور غير صحيحة.');
+      }
+    }
+
+    // عرض الصفحة الرئيسية
+    function showMainPage() {
+      loginPage.style.display = 'none';
+      mainPage.style.display = 'block';
+      loadPosts();  // تحميل المنشورات المخزنة
+    }
+
+    // تخطي تسجيل الدخول
+    function skipLogin() {
+      showMainPage();
+    }
+
+    // تسجيل خروج
+    function handleLogout() {
+      if (confirm('هل تريد تسجيل الخروج؟')) {
+        mainPage.style.display = 'none';
+        loginPage.style.display = 'flex';
+        loginUsername.value = '';
+        loginPassword.value = '';
+        showLogin();
+      }
+    }
+
+    // عرض تبويب معين في الهيدر
+    function showTab(tab) {
+  // إزالة تفعيل الكل
+  Object.values(tabs).forEach(btn => btn.classList.remove('active'));
+  
+  // إخفاء جميع الأقسام
+  aboutSection.style.display = 'none';
+  contactSection.style.display = 'none';
+  heritageSection.style.display = 'none';
+  Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+  
+  // إظهار القسم المطلوب
+  if (tab === 'home') {
+    document.getElementById('heritage-types').classList.remove('hidden');
+  } else if (tab === 'about') {
+    aboutSection.style.display = 'block';
+    document.getElementById('heritage-types').classList.add('hidden');
+  } else if (tab === 'contact') {
+    contactSection.style.display = 'block';
+    document.getElementById('heritage-types').classList.add('hidden');
+  }
+  
+  tabs[tab].classList.add('active');
+}
+
+    // العودة إلى الصفحة الرئيسية
+   function backToHome() {
+  // إخفاء قسم التراث
+  heritageSection.style.display = 'none';
+  // إظهار خيارات التراث
+  document.getElementById('heritage-types').classList.remove('hidden');
+  // تفعيل تبويب الصفحة الرئيسية
+  showTab('home');
+}
+
+    // عرض تفاصيل الشريط الجانبي وإخفاء الباقي
+    function showDetail(id) {
+      // إخفاء جميع الأقسام الجانبية
+      Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+      
+      // إخفاء قسمي "من نحن" و"التواصل الاجتماعي"
+      aboutSection.style.display = 'none';
+      contactSection.style.display = 'none';
+      
+      // تفعيل تبويب الصفحة الرئيسية
+      Object.values(tabs).forEach(btn => btn.classList.remove('active'));
+      tabs['home'].classList.add('active');
+      
+      // إظهار القسم المطلوب من الشريط الجانبي
+      detailsSections[id].style.display = 'block';
+      heritageSection.style.display = 'none';
+    }
+
+    // التعامل مع نشر المنشورات الجماعية
+    function submitPost(event) {
+      event.preventDefault();
+      const textarea = document.getElementById('group-post-content');
+      const content = textarea.value.trim();
+
+      if (!content) {
+        alert('يرجى كتابة محتوى المنشور.');
+        return;
+      }
+
+      const post = {
+        content: content,
+        timestamp: new Date().toISOString()
+      };
+
+      savePost(post);
+      appendPost(post);
+
+      textarea.value = '';
+    }
+
+    // حفظ منشور في localStorage
+    function savePost(post) {
+      let posts = JSON.parse(localStorage.getItem('heritagePosts')) || [];
+      posts.unshift(post); // نضيف في بداية القائمة
+      localStorage.setItem('heritagePosts', JSON.stringify(posts));
+    }
+
+    // تحميل المنشورات من localStorage
+    function loadPosts() {
+      const postFeed = document.getElementById('post-feed');
+      postFeed.innerHTML = '';
+      const posts = JSON.parse(localStorage.getItem('heritagePosts')) || [];
+
+      posts.forEach(post => {
+        appendPost(post);
+      });
+    }
+
+    // عرض منشور في الواجهة
+    function appendPost(post) {
+      const postFeed = document.getElementById('post-feed');
+
+      const postDiv = document.createElement('div');
+      postDiv.classList.add('post');
+
+      const meta = document.createElement('div');
+      meta.classList.add('meta');
+      const date = new Date(post.timestamp);
+      meta.textContent = `نُشر في ${date.toLocaleDateString('ar-EG')} ${date.toLocaleTimeString('ar-EG')}`;
+
+      const content = document.createElement('div');
+      content.classList.add('content');
+      content.textContent = post.content;
+
+      postDiv.appendChild(meta);
+      postDiv.appendChild(content);
+
+      postFeed.appendChild(postDiv);
+    }
+
+    // دالة لإظهار قسم إضافة التراث وتحديد النوع
+   heritageTypes.forEach(box => {
+  box.addEventListener('click', () => {
+    currentHeritageType = box.getAttribute('data-type');
+    heritageSectionTitle.textContent = `إضافة تراث ${currentHeritageType}`;
+    heritageSection.style.display = 'block';
+    // إخفاء خيارات التراث
+    document.getElementById('heritage-types').classList.add('hidden');
+    // إخفاء بقية التفاصيل الجانبية
+    Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+    loadHeritagePosts();
+  });
+});
+
+    // حفظ التراث الجديد
+    function submitHeritage(event) {
+      event.preventDefault();
+      const content = heritageContent.value.trim();
+      const fileInput = document.getElementById('heritage-media');
+      const file = fileInput.files[0];
+
+      if (!content) {
+        alert('يرجى كتابة وصف التراث.');
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const newEntry = {
+          type: currentHeritageType,
+          content: content,
+          media: file ? e.target.result : null,
+          mediaType: file ? file.type : null,
+          timestamp: new Date().toISOString()
+        };
+
+        saveHeritagePost(newEntry);
+        heritageContent.value = '';
+        fileInput.value = '';
+        loadHeritagePosts();
+      };
+
+      if (file) {
+        reader.readAsDataURL(file);
+      } else {
+        // لا يوجد ملف، فقط النص
+        reader.onload();
+      }
+    }
+
+    // حفظ في localStorage
+    function saveHeritagePost(entry) {
+      let allHeritagePosts = JSON.parse(localStorage.getItem('heritageEntries')) || [];
+      allHeritagePosts.unshift(entry);
+      localStorage.setItem('heritageEntries', JSON.stringify(allHeritagePosts));
+    }
+
+    // تحميل وعرض المنشورات حسب النوع الحالي
+    function loadHeritagePosts() {
+      heritagePostsContainer.innerHTML = '';
+      let allHeritagePosts = JSON.parse(localStorage.getItem('heritageEntries')) || [];
+
+      // تصفية المنشورات حسب النوع
+      const filteredPosts = allHeritagePosts.filter(post => post.type === currentHeritageType);
+
+      if (filteredPosts.length === 0) {
+        heritagePostsContainer.innerHTML = '<p>لا توجد منشورات حتى الآن.</p>';
+        return;
+      }
+
+      filteredPosts.forEach(post => {
+        const postDiv = document.createElement('div');
+        postDiv.classList.add('post');
+
+        const meta = document.createElement('div');
+        meta.classList.add('meta');
+        const date = new Date(post.timestamp);
+        meta.textContent = `نُشر في ${date.toLocaleDateString('ar-EG')} ${date.toLocaleTimeString('ar-EG')}`;
+
+        const content = document.createElement('div');
+        content.classList.add('content');
+        content.textContent = post.content;
+
+        postDiv.appendChild(meta);
+        postDiv.appendChild(content);
+
+        // عرض الوسائط إن وجدت
+        if (post.media) {
+          let mediaElement;
+          if (post.mediaType.startsWith('image/')) {
+            mediaElement = document.createElement('img');
+            mediaElement.src = post.media;
+            mediaElement.style.maxWidth = '100%';
+            mediaElement.style.marginTop = '10px';
+            mediaElement.style.borderRadius = '10px';
+          } else if (post.mediaType.startsWith('video/')) {
+            mediaElement = document.createElement('video');
+            mediaElement.src = post.media;
+            mediaElement.controls = true;
+            mediaElement.style.maxWidth = '100%';
+            mediaElement.style.marginTop = '10px';
+            mediaElement.style.borderRadius = '10px';
+          }
+
+          if (mediaElement) {
+            postDiv.appendChild(mediaElement);
+          }
+        }
+
+        heritagePostsContainer.appendChild(postDiv);
+      });
+    }
+
+    // إظهار الصفحة الرئيسية كبداية
+    showTab('home');
+  </script>
+</body>
+</html>
